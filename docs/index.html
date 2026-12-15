@@ -10,12 +10,12 @@
   *{box-sizing:border-box}
   html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
-  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
   #gl:active{cursor:grabbing}
+  body{background:radial-gradient(ellipse at 65% 48%,#102e49 0%,#081323 37%,var(--bg) 71%)}
   .vignette{position:fixed;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse at 62% 48%,rgba(76,201,240,.10),transparent 55%),
-               radial-gradient(ellipse at 50% 120%,rgba(255,209,102,.08),transparent 50%),
-               linear-gradient(180deg,rgba(5,10,20,.1),rgba(5,10,20,.72))}
+    background:linear-gradient(90deg,rgba(5,10,20,.78),rgba(5,10,20,.5) 30%,transparent 41%),
+               linear-gradient(0deg,rgba(5,10,20,.65),transparent 17%)}
   .ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,56px)}
   .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
   .brand{pointer-events:auto}
@@ -33,8 +33,31 @@
   .hint{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em}
   .stats{display:flex;gap:26px}
   .stats div b{display:block;color:var(--ink);font-size:16px;font-weight:700}
-  @media(max-width:720px){.nav{display:none}.stats{display:none}.ui{padding:22px}}
+  @media(min-width:721px) and (min-aspect-ratio:6/5){
+    .brand{position:absolute;top:46%;transform:translateY(-50%);width:34vw}
+    .nav{margin-left:auto;flex-direction:row;gap:25px}
+    h1{font-size:clamp(48px,5.5vw,88px);margin:20px 0 18px}
+    h1 small{font-size:clamp(16px,1.62vw,25px);margin-top:15px}
+    .pills{margin-top:24px}
+  }
+  @media(max-width:720px),(max-aspect-ratio:6/5){
+    .stats{display:none}.ui{padding:22px}.brand{max-width:85%}
+    .vignette{background:linear-gradient(180deg,#050a14bb,transparent 41%)}
+    body{background:radial-gradient(ellipse at 50% 62%,#102e49,var(--bg) 69%)}
+  }
+  @media(max-width:720px){
+    .brand{max-width:100%}.pill{font-size:11px;padding:5px 8px}
+    .nav{position:absolute;bottom:22px;right:22px;flex-direction:row;gap:12px;font-size:12px}
+    .hint{font-size:10px;letter-spacing:0}
+  }
+  @media(max-width:720px) and (min-height:720px){
+    .brand{margin-top:6vh}h1{font-size:44px;margin:18px 0 14px}
+  }
+  @media(max-width:370px){.hint{display:none}}
+  @media(max-height:520px){.pills{margin-top:8px}.stats{display:none}h1{margin:8px 0;font-size:32px}.tagline{font-size:12px}}
 </style>
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -67,80 +90,166 @@
   </div>
 </div>
 <script type="module">
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from 'three';
 
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
-camera.position.set(0, 0, 7.6);
-
+const camera = new THREE.PerspectiveCamera(24, 1, .1, 100);
 const root = new THREE.Group();
 scene.add(root);
 
-// 中心线框球
-const ico = new THREE.IcosahedronGeometry(2.05, 2);
-const edges = new THREE.LineSegments(
-  new THREE.EdgesGeometry(ico, 8),
-  new THREE.LineBasicMaterial({color:0x4cc9f0, transparent:true, opacity:.42})
-);
-root.add(edges);
+function proceduralScene(){
+  const fallback = new THREE.Group();
+  // 中心线框球
+  const ico = new THREE.IcosahedronGeometry(2.05, 2);
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(ico, 8),
+    new THREE.LineBasicMaterial({color:0x4cc9f0, transparent:true, opacity:.42})
+  );
+  fallback.add(edges);
 
-const core = new THREE.Mesh(
-  new THREE.IcosahedronGeometry(1.98, 2),
-  new THREE.MeshBasicMaterial({color:0x0b2238, transparent:true, opacity:.55})
-);
-root.add(core);
+  const core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.98, 2),
+    new THREE.MeshBasicMaterial({color:0x0b2238, transparent:true, opacity:.55})
+  );
+  fallback.add(core);
 
-// 顶点粒子
-const pos = ico.getAttribute('position');
-const verts = [];
-const seen = new Set();
-for (let i=0;i<pos.count;i++){
-  const k = pos.getX(i).toFixed(2)+','+pos.getY(i).toFixed(2)+','+pos.getZ(i).toFixed(2);
-  if (seen.has(k)) continue; seen.add(k);
-  verts.push(new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)));
-}
-const vGeo = new THREE.BufferGeometry().setFromPoints(verts);
-const vMat = new THREE.PointsMaterial({color:0x9be7ff, size:.075, sizeAttenuation:true, transparent:true, opacity:.95});
-root.add(new THREE.Points(vGeo, vMat));
+  // 顶点粒子
+  const pos = ico.getAttribute('position');
+  const verts = [];
+  const seen = new Set();
+  for (let i=0;i<pos.count;i++){
+    const k = pos.getX(i).toFixed(2)+','+pos.getY(i).toFixed(2)+','+pos.getZ(i).toFixed(2);
+    if (seen.has(k)) continue; seen.add(k);
+    verts.push(new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)));
+  }
+  const vGeo = new THREE.BufferGeometry().setFromPoints(verts);
+  const vMat = new THREE.PointsMaterial({color:0x9be7ff, size:.075, sizeAttenuation:true, transparent:true, opacity:.95});
+  fallback.add(new THREE.Points(vGeo, vMat));
 
-// 节点之间的数据连线（金色细线，模拟证据链）
-const linkPts = [];
-for (let i=0;i<verts.length;i++){
-  for (let j=i+1;j<verts.length;j++){
-    const d = verts[i].distanceTo(verts[j]);
-    if (d > 0.95 && d < 1.55 && (i*7+j*13)%11 === 0){
-      linkPts.push(verts[i], verts[j]);
+  // 节点之间的数据连线（金色细线，模拟证据链）
+  const linkPts = [];
+  for (let i=0;i<verts.length;i++){
+    for (let j=i+1;j<verts.length;j++){
+      const d = verts[i].distanceTo(verts[j]);
+      if (d > 0.95 && d < 1.55 && (i*7+j*13)%11 === 0){
+        linkPts.push(verts[i], verts[j]);
+      }
     }
   }
-}
-const links = new THREE.LineSegments(
-  new THREE.BufferGeometry().setFromPoints(linkPts),
-  new THREE.LineBasicMaterial({color:0xffd166, transparent:true, opacity:.30})
-);
-root.add(links);
-
-// 两个倾斜轨道环
-function ring(radius, color, opacity, rx, rz){
-  const m = new THREE.Mesh(
-    new THREE.TorusGeometry(radius, .012, 8, 160),
-    new THREE.MeshBasicMaterial({color, transparent:true, opacity})
+  const links = new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints(linkPts),
+    new THREE.LineBasicMaterial({color:0xffd166, transparent:true, opacity:.30})
   );
-  m.rotation.x = rx; m.rotation.z = rz;
-  return m;
+  fallback.add(links);
+
+  // 两个倾斜轨道环
+  function ring(radius, color, opacity, rx, rz){
+    const m = new THREE.Mesh(
+      new THREE.TorusGeometry(radius, .012, 8, 160),
+      new THREE.MeshBasicMaterial({color, transparent:true, opacity})
+    );
+    m.rotation.x = rx; m.rotation.z = rz;
+    return m;
+  }
+  const r1 = ring(2.95, 0x4cc9f0, .38, 1.15, .25);
+  const r2 = ring(3.45, 0xffd166, .22, 2.05, -.35);
+  fallback.add(r1, r2);
+  fallback.scale.setScalar(.84);
+  fallback.rotation.set(.2,-.5,0);
+  root.add(fallback);
+  canvas.dataset.scene = 'procedural';
 }
-const r1 = ring(2.95, 0x4cc9f0, .38, 1.15, .25);
-const r2 = ring(3.45, 0xffd166, .22, 2.05, -.35);
-root.add(r1, r2);
+
+// Fill, strip light and warm rim on the metalwork.
+scene.add(new THREE.HemisphereLight(0xc3eaff, 0x5184ae, 1.15));
+function light(color, intensity, x, y, z){
+  const source = new THREE.DirectionalLight(color, intensity);
+  source.position.set(x, y, z);
+  scene.add(source);
+}
+light(0xe0f6ff, 2.15, -4, 5, 3);
+light(0x4cc9ff, 3.7, -3, 2, -4);
+light(0xffbf72, 2.9, 4, -1, 1);
+
+// Approximate the poster's glass rim in view space without a transmission pass.
+function glassRim(material){
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+      vec3 reflected = reflect(-normalize(vViewPosition),normal);
+      float rim = clamp(1.0 - dot(normal,normalize(vViewPosition)),0.0,1.0);
+      float side = smoothstep(-0.4,0.8,normal.x-normal.y*0.28);
+      vec3 tint = mix(vec3(0.025,0.56,1.0),vec3(0.96,0.46,0.14),side);
+      // A long softbox in the top left and its reflection in the shell.
+      float strip = abs(dot(reflected,normalize(vec3(0.72,-0.69,-0.17))) + 0.91);
+      float key = exp(-4200.0*strip*strip)*smoothstep(-0.12,0.3,reflected.z);
+      outgoingLight = min(outgoingLight*.46,vec3(.045,.11,.18));
+      outgoingLight += vec3(0.005,0.08,0.18)*pow(rim,1.7) + tint*pow(rim,4.2)*1.5;
+      outgoingLight += vec3(.23,.66,1.0)*key*.64;
+      #include <opaque_fragment>
+    `);
+  };
+}
+
+function glowTexture(){
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const ctx = c.getContext('2d');
+  const gradient = ctx.createRadialGradient(64,64,0,64,64,64);
+  for (const [radius,alpha] of [[0,1],[.12,.55],[.34,.19],[.7,.045],[1,0]])
+    gradient.addColorStop(radius,'rgba(255,255,255,' + alpha + ')');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,128,128);
+  return new THREE.CanvasTexture(c);
+}
+const glow = glowTexture();
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:glow,color:0x25baff,
+  blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.68}));
+halo.position.set(-.3,.23,-2);
+halo.scale.setScalar(8.2);
+root.add(halo);
+
+function addLights(mesh){
+  const warm = mesh.material.name === 'Beacon';
+  const points = new THREE.BufferGeometry();
+  points.setAttribute('position',new THREE.Float32BufferAttribute(mesh.userData.lights, 3));
+  const flares = new THREE.Points(points, new THREE.PointsMaterial({
+    map:glow, size:warm ? 1.85 : 1.14, color:warm ? 0xffac40 : 0x45cfff,
+    opacity:warm ? .98 : .74, blending:THREE.AdditiveBlending,
+    transparent:true, depthWrite:false
+  }));
+  mesh.add(flares);
+}
+
+let atlas;
+async function loadEmblem(){
+  try {
+    const {GLTFLoader} = await import('./vendor/loaders/GLTFLoader.js');
+    const {scene:model} = await new GLTFLoader().loadAsync('./assets/model.glb');
+    if (!model.getObjectByName('Midnight')) throw new Error('Missing core');
+    atlas = new THREE.Group();
+    // Only the constellation drifts. The two orbital planes stay legible.
+    for (const mesh of [...model.children]){
+      if (mesh.name.startsWith('Atlas')) atlas.add(mesh);
+      if (mesh.material?.name === 'Sapphire') glassRim(mesh.material);
+      if (mesh.material?.name === 'Solar') mesh.material.emissiveIntensity = .64;
+      if (mesh.material?.name === 'Ion') mesh.material.emissiveIntensity = 1.6;
+      if (mesh.userData.lights) addLights(mesh);
+    }
+    root.add(model,atlas);
+    canvas.dataset.scene = 'blender';
+  } catch (error) {
+    console.warn('Using procedural constellation', error);
+    proceduralScene();
+  }
+}
+loadEmblem();
 
 // 星点尘埃
 const N = 700, dust = new Float32Array(N*3);
 for (let i=0;i<N;i++){
-  const r = 3.2 + Math.random()*4.8;
+  const r = 3.6 + Math.random()*6.5;
   const t = Math.random()*Math.PI*2, p = Math.acos(2*Math.random()-1);
   dust[i*3]   = r*Math.sin(p)*Math.cos(t);
   dust[i*3+1] = r*Math.cos(p)*0.75;
@@ -148,65 +257,64 @@ for (let i=0;i<N;i++){
 }
 const dustGeo = new THREE.BufferGeometry();
 dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3));
-const dustMat = new THREE.PointsMaterial({color:0xd6e9ff, size:.022, sizeAttenuation:true, transparent:true, opacity:.62});
+const dustMat = new THREE.PointsMaterial({color:0xd6e9ff, size:.036, sizeAttenuation:true, transparent:true, opacity:.46});
 const dustPts = new THREE.Points(dustGeo, dustMat);
 scene.add(dustPts);
 
-// 柔光晕
-function glowTexture(){
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(128,128,0,128,128,128);
-  g.addColorStop(0,'rgba(76,201,240,.55)');
-  g.addColorStop(.35,'rgba(76,201,240,.16)');
-  g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle = g; ctx.fillRect(0,0,256,256);
-  return new THREE.CanvasTexture(c);
-}
-const glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(), blending:THREE.AdditiveBlending, depthWrite:false, transparent:true, opacity:.9}));
-glow.scale.set(8.5,8.5,1);
-scene.add(glow);
 
-// 交互：拖动旋转、滚轮缩放、指针视差
-let tx=0.2, ty=-0.5, cx=0.2, cy=-0.5, tz=7.6, cz=7.6;
+// Use an off-axis projection so the sphere stays round beside the copy.
+const narrow = matchMedia('(max-width:720px),(max-aspect-ratio:6/5)');
+let distance;
+function resize(){
+  renderer.setPixelRatio(Math.min(2,Math.max(devicePixelRatio,innerWidth <= 1440 ? 1.4 : 1)));
+  renderer.setSize(innerWidth,innerHeight);
+  const compact = narrow.matches;
+  const width = innerWidth, height = innerHeight;
+  const scale = compact ? Math.min(width/6.9,height/8.8) : Math.min(width/10.8,height/5.25);
+  distance = height/(2*scale*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
+  camera.far = distance+25;
+  camera.setViewOffset(width,height,compact ? 0 : -width*.15,compact ? -height*.13 : 0,width,height);
+}
+addEventListener('resize',resize);
+resize();
+
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const pointer = new THREE.Vector2();
+let tx=0, ty=0, zoom=1, currentZoom=1;
 let dragging=false, px=0, py=0;
-canvas.addEventListener('pointerdown', e=>{dragging=true; px=e.clientX; py=e.clientY; canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointerup', e=>{dragging=false;});
+canvas.addEventListener('pointerdown', e=>{
+  dragging=true; px=e.clientX; py=e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('lostpointercapture', ()=>{dragging=false});
 canvas.addEventListener('pointermove', e=>{
-  if(dragging){
-    ty += (e.clientX-px)*0.006;
-    tx += (e.clientY-py)*0.004;
-    tx = Math.max(-1.1, Math.min(1.1, tx));
+  if (dragging){
+    ty += (e.clientX-px)*.006;
+    tx = THREE.MathUtils.clamp(tx+(e.clientY-py)*.005,-1.3,1.3);
     px=e.clientX; py=e.clientY;
+  } else if (!reduced.matches){
+    pointer.set(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5);
   }
 });
 canvas.addEventListener('wheel', e=>{
   e.preventDefault();
-  tz = Math.max(5.2, Math.min(10.5, tz + e.deltaY*0.002));
+  zoom = THREE.MathUtils.clamp(zoom+e.deltaY*.0007,.7,1.45);
 },{passive:false});
 
-addEventListener('resize', ()=>{
-  renderer.setSize(innerWidth, innerHeight);
-  camera.aspect = innerWidth/innerHeight;
-  camera.updateProjectionMatrix();
-});
-
 const clock = new THREE.Clock();
+let phase = 0;
 function tick(){
-  const t = clock.getElapsedTime();
-  if(!dragging) ty += 0.0016;
-  cx += (tx-cx)*0.06; cy += (ty-cy)*0.06; cz += (tz-cz)*0.08;
-  root.rotation.x = cx + Math.sin(t*0.35)*0.05;
-  root.rotation.y = cy;
-  r1.rotation.z = .25 + t*0.05;
-  r2.rotation.z = -.35 - t*0.035;
-  dustPts.rotation.y = -t*0.015;
-  dustPts.rotation.x = Math.sin(t*0.1)*0.05;
-  camera.position.z = cz;
-  camera.position.x = Math.sin(cy*0.35)*0.6;
-  camera.position.y = Math.sin(cx*0.4)*0.4;
-  camera.lookAt(0,0,0);
-  renderer.render(scene, camera);
+  const dt = Math.min(clock.getDelta(),.1);
+  if (!dragging && !reduced.matches) phase += dt;
+  if (atlas) atlas.rotation.y = phase*.044;
+  const damp = THREE.MathUtils.damp;
+  root.rotation.x = damp(root.rotation.x,tx+Math.sin(phase*.25)*.045+pointer.y*.13,7,dt);
+  root.rotation.y = damp(root.rotation.y,ty+Math.sin(phase*.16)*.12+pointer.x*.2,7,dt);
+  dustPts.rotation.y = -phase*.009;
+  dustPts.rotation.x = root.rotation.x*.1;
+  currentZoom = damp(currentZoom,zoom,8,dt);
+  camera.position.z = distance*currentZoom;
+  renderer.render(scene,camera);
   requestAnimationFrame(tick);
 }
 tick();
