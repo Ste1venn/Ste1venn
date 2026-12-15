@@ -1,50 +1,69 @@
-# Javen Shi · 师景文
+# 师景文 · Javen Shi
 
-**AI-native growth & decision data.** I turn messy operational signal into numbers a business can defend, then build the system that keeps them true.
+**增长 × 数据 × AI 编排。** 把混乱的运营信号变成能被复核的数字，再把「这个数字为什么算数」做成系统。
 
-Marketing major at China University of Mining and Technology (2028). Currently building the talent data and growth analytics platform behind SP1 / N1 — metric definitions, identity resolution, evaluation harnesses, and the audit gates that decide whether a dashboard is allowed to ship.
+中国矿业大学市场营销本科（2028 届）。目前在 SP1 / N1 做人才数据与增长分析平台：指标口径、身份合并、评估工具，以及决定一张看板能不能上线的发布门禁。
 
----
+<a href="https://ste1venn.github.io/Ste1venn/">
+  <img src="assets/hero-blender.png" alt="师景文 · 增长 × 数据 × AI 编排 — 打开 3D 交互主页" width="100%">
+</a>
 
-## What I actually do
-
-- **Metric systems that hold up.** Define denominators, ownership boundaries, and change history so a number means the same thing to the analyst, the operator, and the person signing off. Then document it as spec — not as a comment in code.
-- **Pipelines, not spreadsheets.** Multi-source sync into Postgres, scheduled recompute, encrypted snapshots, and a release gate of independent audit passes plus regression tests. If an audit fails, the dashboard does not ship.
-- **Evaluation with a denominator.** Offline blind tests on held-out samples, per-case diffs, and explicit statements of what the evidence does *and does not* support. I would rather report "not yet measured" than a number I cannot reproduce.
-- **Agent orchestration as a working method.** Multiple specialised agents plus coding workers in parallel, while I own the goal, the metric definitions, and the acceptance bar. One person, a small fleet, real deliverables.
+> 上图来自可交互的 3D 主页 —— [打开试试（拖动旋转 / 滚轮缩放）](https://ste1venn.github.io/Ste1venn/)
 
 ---
 
-## Selected public work
+## 我在做什么
 
-| Project | What it is | Stack |
+- **指标体系要站得住。** 定义分母、归属边界和口径变更历史，让同一个数字在分析、执行和签字的人眼里是同一件事；最后写成规格说明，而不是代码里的一句注释。
+- **要管线，不要表格。** 多源同步进 Postgres、定时全量重算、加密只读快照，发布前必须通过多份独立审计与回归测试——审计不过，看板不上线。
+- **带分母的评估。** 在留出样本上做离线盲测，逐例对照，并明确写出证据支持什么、不支持什么；宁可报「尚未验证」，也不报一个复现不了的数。
+- **Agent 编排是日常工作方式。** 多个专业 Agent 加编码 worker 并行推进，我负责目标、口径和验收线。一个人，一支小舰队，交付真东西。
+
+---
+
+## 公开作品
+
+<table>
+<tr>
+<td width="50%">
+<a href="https://ste1venn.github.io/Javen-s-Web/"><img src="assets/javen-web.png" alt="Javen 的个人网站"></a>
+<b><a href="https://github.com/Ste1venn/Javen-s-Web">Javen-s-Web</a></b> — 个人网站与案例笔记。内容通过 CMS 编辑，发布前由 CI 校验；字段不合规构建直接失败，坏页面发不出去。<br>
+<sub>Astro · GitHub Actions · Pages CMS</sub>
+</td>
+<td width="50%">
+<a href="https://ste1venn.github.io/statpick/"><img src="assets/statpick.png" alt="StatPick 统计选型训练场"></a>
+<b><a href="https://github.com/Ste1venn/statpick">StatPick</a></b> — 把统计练成方法选型：108 道四段式题（选方法 / 查前提 / 算数值 / 说结论）、58 张方法卡、3 棵决策树、间隔复习与校准计分。<br>
+<sub>HTML · JavaScript</sub>
+</td>
+</tr>
+</table>
+
+| 项目 | 是什么 | 技术栈 |
 |---|---|---|
-| **[Javen-s-Web](https://ste1venn.github.io/Javen-s-Web/)** · [src](https://github.com/Ste1venn/Javen-s-Web) | Personal site and case notes. Content edited through a CMS, validated by CI before publish — bad fields fail the build instead of shipping a broken page. | Astro · Actions · Pages CMS |
-| **[StatPick](https://ste1venn.github.io/statpick/)** · [src](https://github.com/Ste1venn/statpick) | Statistics as method selection, not trivia: 108 four-part problems (choose method / check assumptions / compute / state the business conclusion), 58 method cards, 3 decision trees, spaced review and calibration scoring. | HTML · JS |
-| **[Personal_Web](https://github.com/Ste1venn/Personal_Web)** | Portfolio with a local RAG assistant — retrieval over personal knowledge base, no external vector service. | React · FastAPI · LlamaIndex · DeepSeek |
-| **[WX_HTML](https://github.com/Ste1venn/WX_HTML)** | Rendering HTML reports inside WeChat: cloud function writes to static hosting, `web-view` renders it, with the ICP-filing constraint documented as the real launch blocker. | WeChat CloudBase |
-| **[iBeauty](https://github.com/Ste1venn/iBeauty)** | Document normalisation prototype: font, spacing, and paragraph rules applied at scale, DOCX export. | TypeScript |
-| **[christmas](https://github.com/Ste1venn/christmas)** | Interactive 3D scene: particle foliage, instanced ornaments, chaos→formed state machine, post-processing. Built to test how far a prompt-driven build can go. | React 19 · R3F · Three.js |
+| **[Personal_Web](https://github.com/Ste1venn/Personal_Web)** | 带本地 RAG 助手的作品集：在个人知识库上检索，不依赖外部向量服务 | React · FastAPI · LlamaIndex · DeepSeek |
+| **[WX_HTML](https://github.com/Ste1venn/WX_HTML)** | 在微信里原样渲染 HTML 报告：云函数写入静态托管，`web-view` 加载，并把备案约束写成真正的上线阻塞点 | 微信云开发 |
+| **[iBeauty](https://github.com/Ste1venn/iBeauty)** | 文档排版规范化原型：字号、行距、段距规则批量套用，导出 DOCX | TypeScript |
+| **[christmas](https://github.com/Ste1venn/christmas)** | 可交互 3D 场景：粒子针叶、实例化装饰、混沌→成型的状机、后期辉光 | React 19 · R3F · Three.js |
 
-Private systems (talent data platform, growth dashboards, sourcing de-duplication, AI screening evaluation) stay private; the descriptions above are the parts that can be shown.
+私有系统（人才数据平台、增长看板、寻访查重、AI 初筛评估）保持私有；上面是能公开的部分。
 
 ---
 
-## How I work
+## 工作方式
 
-- **Write the definition before the query.** Most "wrong numbers" are undefined numbers.
-- **Make it auditable.** Every published figure traces back to a detail row, and every definition change is dated.
-- **Kill your own metric.** I have more value from retiring a target I could not verify than from hitting it.
-- **Ship with a gate.** Tests and independent audits decide release, not confidence.
-
----
-
-## Toolbox
-
-`SQL` · `Python` · `Feishu / Lark Base` · `PostgreSQL` · `Excel` · `Git / GitHub Actions` · `Astro` · `React` · `FastAPI` · agent orchestration (Orca, Codex, OMP)
-
-**Languages:** Chinese (native) · English (CET-6)
+- **先写定义，再写查询。** 大多数「数字不对」其实是「数字没被定义」。
+- **让每个数可审计。** 公开发布的每个数字都能追到明细行；每次口径变更都有日期。
+- **敢杀掉自己的指标。** 停掉一个无法验证的目标，比凑出它的完成率更有价值。
+- **发布必须过门禁。** 决定上线的是测试与独立审计，不是信心。
 
 ---
 
-<sub>Open to growth operations, creator/partner operations, and growth-analytics internships where the work includes talking to real people, not only dashboards.</sub>
+## 工具栈
+
+`SQL` · `Python` · `飞书多维表格` · `PostgreSQL` · `Excel` · `Git / GitHub Actions` · `Astro` · `React` · `FastAPI` · Agent 编排（Orca / Codex / OMP）
+
+**语言：** 中文（母语） · 英语（CET-6）
+
+---
+
+<sub>正在找增长运营、达人 / 作者运营、增长分析方向的实习——希望工作里能碰到真实的人，而不只是看板。</sub>
