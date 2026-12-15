@@ -6,26 +6,32 @@
 <title>师景文 · Javen Shi — 增长 × 数据 × AI 编排</title>
 <meta name="description" content="师景文（Javen Shi）个人主页：把混乱的运营信号变成可复核的数字与决策系统。">
 <style>
-  :root{--bg:#050a14;--cyan:#4cc9f0;--gold:#ffd166;--ink:#e8f1fa;--mut:#7f95ab}
+  :root{--bg:#050a14;--ink:#e8f1fa;--mut:#7f95ab}
   *{box-sizing:border-box}
   html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
   #gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
   #gl:active{cursor:grabbing}
-  body{background:radial-gradient(ellipse at 65% 48%,#102e49 0%,#081323 37%,var(--bg) 71%)}
+  body{background:radial-gradient(ellipse at 68% 48%,#163251 0%,#0a172b 34%,var(--bg) 71%)}
   .vignette{position:fixed;inset:0;pointer-events:none;
     background:linear-gradient(90deg,rgba(5,10,20,.78),rgba(5,10,20,.5) 30%,transparent 41%),
                linear-gradient(0deg,rgba(5,10,20,.65),transparent 17%)}
   .ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,56px)}
   .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
   .brand{pointer-events:auto}
-  .handle{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;color:var(--cyan);opacity:.9}
+  #poster{display:none;position:fixed;inset:0;background:url('./assets/hero-blender.png?v=javen') center/cover no-repeat;
+    mask-image:radial-gradient(ellipse closest-side,#000 77%,transparent);pointer-events:none}
+  .still #poster{display:block}
+  .still #gl,.still .hint{visibility:hidden}
+  .handle{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;color:#adc4dc;display:flex;align-items:center;gap:10px}
+  .handle::before{content:'';width:9px;height:9px;border-radius:2px;transform:rotate(12deg);background:#ff9a59}
   h1{margin:14px 0 6px;font-size:clamp(30px,5.2vw,58px);font-weight:800;letter-spacing:-.01em;line-height:1.06}
-  h1 small{display:block;font-size:.34em;font-weight:500;letter-spacing:.14em;color:var(--mut);margin-top:10px}
+  h1 small{display:block;font-size:.34em;font-weight:500;letter-spacing:.14em;color:#a7c2da;margin-top:10px}
   .tagline{margin:0;max-width:36em;color:#b9cbdd;font-size:clamp(13px,1.35vw,16px);line-height:1.7}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .pill{font-size:12px;padding:6px 12px;border:1px solid rgba(76,201,240,.35);border-radius:999px;color:#a9dff3;background:rgba(76,201,240,.06);backdrop-filter:blur(6px)}
-  .pill.gold{border-color:rgba(255,209,102,.35);color:#ffe2a1;background:rgba(255,209,102,.06)}
+  .pills{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px}
+  .pill{font-size:12px;color:#a9bbd2;display:flex;gap:7px;align-items:center}
+  .pill::before{content:'';width:4px;height:4px;background:#63bef3;border-radius:1px}
+  .pill.gold::before{background:#ff9a59}
   .nav{pointer-events:auto;display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-size:13px}
   .nav a{color:#cfe3f5;text-decoration:none;border-bottom:1px solid rgba(207,227,245,.25);padding-bottom:2px;transition:.2s}
   .nav a:hover{color:#fff;border-color:var(--cyan)}
@@ -34,19 +40,19 @@
   .stats{display:flex;gap:26px}
   .stats div b{display:block;color:var(--ink);font-size:16px;font-weight:700}
   @media(min-width:721px) and (min-aspect-ratio:6/5){
-    .brand{position:absolute;top:46%;transform:translateY(-50%);width:34vw}
+    .brand{position:absolute;top:46%;transform:translateY(-50%);width:40vw;left:7.4vw}
     .nav{margin-left:auto;flex-direction:row;gap:25px}
-    h1{font-size:clamp(48px,5.5vw,88px);margin:20px 0 18px}
+    h1{font-size:clamp(48px,6.4vw,96px);margin:20px 0 18px}
     h1 small{font-size:clamp(16px,1.62vw,25px);margin-top:15px}
     .pills{margin-top:24px}
   }
   @media(max-width:720px),(max-aspect-ratio:6/5){
     .stats{display:none}.ui{padding:22px}.brand{max-width:85%}
     .vignette{background:linear-gradient(180deg,#050a14bb,transparent 41%)}
-    body{background:radial-gradient(ellipse at 50% 62%,#102e49,var(--bg) 69%)}
+    body{background:radial-gradient(ellipse at 50% 62%,#152f50,var(--bg) 64%)}
   }
   @media(max-width:720px){
-    .brand{max-width:100%}.pill{font-size:11px;padding:5px 8px}
+    .brand{max-width:100%}.pill{font-size:11px;padding:0}
     .nav{position:absolute;bottom:22px;right:22px;flex-direction:row;gap:12px;font-size:12px}
     .hint{font-size:10px;letter-spacing:0}
   }
@@ -60,12 +66,13 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<canvas id="gl"></canvas>
+<div id="poster" role="img" aria-label="Javen 的手写体 j 标记"></div>
+<canvas id="gl" aria-label="可旋转的 Javen 手写体 j 标记"></canvas>
 <div class="vignette"></div>
 <div class="ui">
   <div class="top">
     <div class="brand">
-      <div class="handle">SHIJINGWEN · JAVEN</div>
+      <div class="handle">JAVEN SHI</div>
       <h1>师景文<small>增长 × 数据 × AI 编排</small></h1>
       <p class="tagline">把混乱的运营信号，变成能被复核的数字与被改变的决策。</p>
       <div class="pills">
@@ -93,192 +100,88 @@
 import * as THREE from 'three';
 
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(24, 1, .1, 100);
 const root = new THREE.Group();
-scene.add(root);
-
-function proceduralScene(){
-  const fallback = new THREE.Group();
-  // 中心线框球
-  const ico = new THREE.IcosahedronGeometry(2.05, 2);
-  const edges = new THREE.LineSegments(
-    new THREE.EdgesGeometry(ico, 8),
-    new THREE.LineBasicMaterial({color:0x4cc9f0, transparent:true, opacity:.42})
-  );
-  fallback.add(edges);
-
-  const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.98, 2),
-    new THREE.MeshBasicMaterial({color:0x0b2238, transparent:true, opacity:.55})
-  );
-  fallback.add(core);
-
-  // 顶点粒子
-  const pos = ico.getAttribute('position');
-  const verts = [];
-  const seen = new Set();
-  for (let i=0;i<pos.count;i++){
-    const k = pos.getX(i).toFixed(2)+','+pos.getY(i).toFixed(2)+','+pos.getZ(i).toFixed(2);
-    if (seen.has(k)) continue; seen.add(k);
-    verts.push(new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)));
-  }
-  const vGeo = new THREE.BufferGeometry().setFromPoints(verts);
-  const vMat = new THREE.PointsMaterial({color:0x9be7ff, size:.075, sizeAttenuation:true, transparent:true, opacity:.95});
-  fallback.add(new THREE.Points(vGeo, vMat));
-
-  // 节点之间的数据连线（金色细线，模拟证据链）
-  const linkPts = [];
-  for (let i=0;i<verts.length;i++){
-    for (let j=i+1;j<verts.length;j++){
-      const d = verts[i].distanceTo(verts[j]);
-      if (d > 0.95 && d < 1.55 && (i*7+j*13)%11 === 0){
-        linkPts.push(verts[i], verts[j]);
-      }
-    }
-  }
-  const links = new THREE.LineSegments(
-    new THREE.BufferGeometry().setFromPoints(linkPts),
-    new THREE.LineBasicMaterial({color:0xffd166, transparent:true, opacity:.30})
-  );
-  fallback.add(links);
-
-  // 两个倾斜轨道环
-  function ring(radius, color, opacity, rx, rz){
-    const m = new THREE.Mesh(
-      new THREE.TorusGeometry(radius, .012, 8, 160),
-      new THREE.MeshBasicMaterial({color, transparent:true, opacity})
-    );
-    m.rotation.x = rx; m.rotation.z = rz;
-    return m;
-  }
-  const r1 = ring(2.95, 0x4cc9f0, .38, 1.15, .25);
-  const r2 = ring(3.45, 0xffd166, .22, 2.05, -.35);
-  fallback.add(r1, r2);
-  fallback.scale.setScalar(.84);
-  fallback.rotation.set(.2,-.5,0);
-  root.add(fallback);
-  canvas.dataset.scene = 'procedural';
-}
-
-// Fill, strip light and warm rim on the metalwork.
-scene.add(new THREE.HemisphereLight(0xc3eaff, 0x5184ae, 1.15));
-function light(color, intensity, x, y, z){
-  const source = new THREE.DirectionalLight(color, intensity);
-  source.position.set(x, y, z);
-  scene.add(source);
-}
-light(0xe0f6ff, 2.15, -4, 5, 3);
-light(0x4cc9ff, 3.7, -3, 2, -4);
-light(0xffbf72, 2.9, 4, -1, 1);
-
-// Approximate the poster's glass rim in view space without a transmission pass.
-function glassRim(material){
-  material.onBeforeCompile = shader => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
-      vec3 reflected = reflect(-normalize(vViewPosition),normal);
-      float rim = clamp(1.0 - dot(normal,normalize(vViewPosition)),0.0,1.0);
-      float side = smoothstep(-0.4,0.8,normal.x-normal.y*0.28);
-      vec3 tint = mix(vec3(0.025,0.56,1.0),vec3(0.96,0.46,0.14),side);
-      // A long softbox in the top left and its reflection in the shell.
-      float strip = abs(dot(reflected,normalize(vec3(0.72,-0.69,-0.17))) + 0.91);
-      float key = exp(-4200.0*strip*strip)*smoothstep(-0.12,0.3,reflected.z);
-      outgoingLight = min(outgoingLight*.46,vec3(.045,.11,.18));
-      outgoingLight += vec3(0.005,0.08,0.18)*pow(rim,1.7) + tint*pow(rim,4.2)*1.5;
-      outgoingLight += vec3(.23,.66,1.0)*key*.64;
-      #include <opaque_fragment>
-    `);
-  };
-}
-
-function glowTexture(){
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const ctx = c.getContext('2d');
-  const gradient = ctx.createRadialGradient(64,64,0,64,64,64);
-  for (const [radius,alpha] of [[0,1],[.12,.55],[.34,.19],[.7,.045],[1,0]])
-    gradient.addColorStop(radius,'rgba(255,255,255,' + alpha + ')');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0,0,128,128);
-  return new THREE.CanvasTexture(c);
-}
-const glow = glowTexture();
-const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:glow,color:0x25baff,
-  blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.68}));
-halo.position.set(-.3,.23,-2);
-halo.scale.setScalar(8.2);
-root.add(halo);
-
-function addLights(mesh){
-  const warm = mesh.material.name === 'Beacon';
-  const points = new THREE.BufferGeometry();
-  points.setAttribute('position',new THREE.Float32BufferAttribute(mesh.userData.lights, 3));
-  const flares = new THREE.Points(points, new THREE.PointsMaterial({
-    map:glow, size:warm ? 1.85 : 1.14, color:warm ? 0xffac40 : 0x45cfff,
-    opacity:warm ? .98 : .74, blending:THREE.AdditiveBlending,
-    transparent:true, depthWrite:false
-  }));
-  mesh.add(flares);
-}
-
-let atlas;
-async function loadEmblem(){
-  try {
-    const {GLTFLoader} = await import('./vendor/loaders/GLTFLoader.js');
-    const {scene:model} = await new GLTFLoader().loadAsync('./assets/model.glb');
-    if (!model.getObjectByName('Midnight')) throw new Error('Missing core');
-    atlas = new THREE.Group();
-    // Only the constellation drifts. The two orbital planes stay legible.
-    for (const mesh of [...model.children]){
-      if (mesh.name.startsWith('Atlas')) atlas.add(mesh);
-      if (mesh.material?.name === 'Sapphire') glassRim(mesh.material);
-      if (mesh.material?.name === 'Solar') mesh.material.emissiveIntensity = .64;
-      if (mesh.material?.name === 'Ion') mesh.material.emissiveIntensity = 1.6;
-      if (mesh.userData.lights) addLights(mesh);
-    }
-    root.add(model,atlas);
-    canvas.dataset.scene = 'blender';
-  } catch (error) {
-    console.warn('Using procedural constellation', error);
-    proceduralScene();
-  }
-}
-loadEmblem();
-
-// 星点尘埃
-const N = 700, dust = new Float32Array(N*3);
-for (let i=0;i<N;i++){
-  const r = 3.6 + Math.random()*6.5;
-  const t = Math.random()*Math.PI*2, p = Math.acos(2*Math.random()-1);
-  dust[i*3]   = r*Math.sin(p)*Math.cos(t);
-  dust[i*3+1] = r*Math.cos(p)*0.75;
-  dust[i*3+2] = r*Math.sin(p)*Math.sin(t);
-}
-const dustGeo = new THREE.BufferGeometry();
-dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3));
-const dustMat = new THREE.PointsMaterial({color:0xd6e9ff, size:.036, sizeAttenuation:true, transparent:true, opacity:.46});
-const dustPts = new THREE.Points(dustGeo, dustMat);
-scene.add(dustPts);
-
-
-// Use an off-axis projection so the sphere stays round beside the copy.
 const narrow = matchMedia('(max-width:720px),(max-aspect-ratio:6/5)');
-let distance;
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const camera = new THREE.PerspectiveCamera(24,1,.1,100);
+const scene = new THREE.Scene();
+scene.add(root);
+let renderer, distance;
+
 function resize(){
-  renderer.setPixelRatio(Math.min(2,Math.max(devicePixelRatio,innerWidth <= 1440 ? 1.4 : 1)));
-  renderer.setSize(innerWidth,innerHeight);
-  const compact = narrow.matches;
   const width = innerWidth, height = innerHeight;
-  const scale = compact ? Math.min(width/6.9,height/8.8) : Math.min(width/10.8,height/5.25);
+  const compact = narrow.matches;
+  const scale = compact ? Math.min(width/5.3,height/9.2) : Math.min(width/9.6,height/6.08);
+  const x = compact ? .50 : .68, y = compact ? .615 : .51;
+  // The poster's orthographic camera spans 10.35 Blender units.
+  const poster = document.getElementById('poster');
+  poster.style.width = scale*10.35+'px';
+  poster.style.height = scale*5.175+'px';
+  poster.style.left = width*x-scale*5.175+'px';
+  poster.style.top = height*y-scale*2.5875+'px';
+  if (!renderer) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(width,height);
   distance = height/(2*scale*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
   camera.far = distance+25;
-  camera.setViewOffset(width,height,compact ? 0 : -width*.15,compact ? -height*.13 : 0,width,height);
+  camera.setViewOffset(width,height,width*(.5-x),height*(.5-y),width,height);
 }
 addEventListener('resize',resize);
-resize();
 
-const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+// Recreate the Blender studio's softboxes in the reflection map. The room
+// only lights the monogram, leaving the page background transparent.
+function lightStudio(){
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color(.055,.085,.16);
+  const panel = new THREE.PlaneGeometry();
+  function softbox(x,y,z,w,h,r,g,b){
+    const lamp = new THREE.Mesh(panel,new THREE.MeshBasicMaterial({
+      color:new THREE.Color(r,g,b),side:THREE.DoubleSide
+    }));
+    lamp.position.set(x,y,z);
+    lamp.lookAt(0,0,0);
+    lamp.scale.set(w,h,1);
+    studio.add(lamp);
+  }
+  softbox(-3,5,4,5,3,6.2,7,8);
+  softbox(-3,1.6,-2,3,4,.4,3.8,7.5);
+  softbox(4,-.4,-1,1.4,5,7,3.4,1.7);
+  softbox(1,-5,.5,4,.9,.7,2.4,6);
+  softbox(5,2,3,.4,5,5,6,7);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(studio,.02).texture;
+  pmrem.dispose();
+  panel.dispose();
+  studio.children.forEach(child=>child.material.dispose());
+  scene.add(new THREE.HemisphereLight(0xe5f2ff,0x7894c4,.52));
+  const key = new THREE.DirectionalLight(0xfff4ea,1.2);
+  key.position.set(-3,5,4);
+  scene.add(key);
+}
+
+async function start(){
+  try {
+    const {GLTFLoader} = await import('./vendor/loaders/GLTFLoader.js');
+    const {scene:model} = await new GLTFLoader().loadAsync('./assets/model.glb?v=javen');
+    const accent = model.getObjectByName('Accent');
+    if (!accent) throw new Error('Missing monogram');
+    accent.material.emissive.setRGB(.37,.077,.01);
+    renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    resize();
+    lightStudio();
+    root.add(model);
+    canvas.dataset.scene = 'blender';
+    tick();
+  } catch (error) {
+    console.warn('Using the rendered monogram',error);
+    resize();
+    document.body.classList.add('still');
+    canvas.dataset.scene = 'poster';
+  }
+}
+
 const pointer = new THREE.Vector2();
 let tx=0, ty=0, zoom=1, currentZoom=1;
 let dragging=false, px=0, py=0;
@@ -298,7 +201,7 @@ canvas.addEventListener('pointermove', e=>{
 });
 canvas.addEventListener('wheel', e=>{
   e.preventDefault();
-  zoom = THREE.MathUtils.clamp(zoom+e.deltaY*.0007,.7,1.45);
+  zoom = THREE.MathUtils.clamp(zoom+e.deltaY*.0007,.83,1.45);
 },{passive:false});
 
 const clock = new THREE.Clock();
@@ -306,18 +209,16 @@ let phase = 0;
 function tick(){
   const dt = Math.min(clock.getDelta(),.1);
   if (!dragging && !reduced.matches) phase += dt;
-  if (atlas) atlas.rotation.y = phase*.044;
   const damp = THREE.MathUtils.damp;
-  root.rotation.x = damp(root.rotation.x,tx+Math.sin(phase*.25)*.045+pointer.y*.13,7,dt);
-  root.rotation.y = damp(root.rotation.y,ty+Math.sin(phase*.16)*.12+pointer.x*.2,7,dt);
-  dustPts.rotation.y = -phase*.009;
-  dustPts.rotation.x = root.rotation.x*.1;
+  root.rotation.x = damp(root.rotation.x,tx+Math.sin(phase*.25)*.045+pointer.y*.19,7,dt);
+  root.rotation.y = damp(root.rotation.y,ty+Math.sin(phase*.39)*.19+pointer.x*.28,7,dt);
+  root.position.y = Math.sin(phase*.68)*.042;
   currentZoom = damp(currentZoom,zoom,8,dt);
   camera.position.z = distance*currentZoom;
   renderer.render(scene,camera);
   requestAnimationFrame(tick);
 }
-tick();
+start();
 </script>
 </body>
 </html>
