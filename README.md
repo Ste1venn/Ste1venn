@@ -26,9 +26,9 @@
 <table>
 <tr>
 <td width="50%">
-<a href="https://ste1venn.github.io/Javen-s-Web/"><img src="assets/javen-web.png" alt="Javen 的个人网站"></a>
-<b><a href="https://github.com/Ste1venn/Javen-s-Web">Javen-s-Web</a></b> — 个人网站与案例笔记。内容通过 CMS 编辑，发布前由 CI 校验；字段不合规构建直接失败，坏页面发不出去。<br>
-<sub>Astro · GitHub Actions · Pages CMS</sub>
+<a href="https://ste1venn.github.io/"><img src="assets/javen-web.png" alt="Javen 的个人站：3D 交互首页"></a>
+<b><a href="https://ste1venn.github.io/">个人站 · ste1venn.github.io</a></b> — 3D 交互首页 + 实习管线、作品、思考、关于我。内容通过 CMS 编辑，发布前由 CI 校验；字段不合规构建直接失败，坏页面发不出去。<br>
+<sub>GitHub Pages · GitHub Actions · Pages CMS</sub>
 </td>
 <td width="50%">
 <a href="https://ste1venn.github.io/statpick/"><img src="assets/statpick.png" alt="StatPick 统计选型训练场"></a>
