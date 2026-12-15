@@ -4,6 +4,7 @@ The dog faces -Y in Blender (+Z in the GLB). All colours are scene-linear.
 """
 from math import sin, cos, pi, tau, sqrt, exp, asin
 from pathlib import Path
+from shutil import copyfile
 import sys
 from tempfile import TemporaryDirectory
 import bpy
@@ -413,3 +414,9 @@ rgba[:,:,:3] = np.where(rgba[:,:,:3]<.04045,rgba[:,:,:3]/12.92,((rgba[:,:,:3]+.0
 texture = np.tile(paper,(h//512+1,w//512+1))[:h,:w]
 rgba[:,:,:3] *= (1+(texture-.5)*.395)[:,:,None]
 save_image('Poster',rgba,'/tmp/dao-proof.png' if preview else OUT/'hero-blender.png')
+
+# GitHub resolves the profile README's relative image at the repository root.
+if not preview and (OUT.parents[1]/'README.md').is_file():
+    mirror = OUT.parents[1]/'assets'
+    mirror.mkdir(exist_ok=True)
+    copyfile(OUT/'hero-blender.png',mirror/'hero-blender.png')
