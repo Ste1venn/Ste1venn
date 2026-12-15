@@ -4,11 +4,11 @@
 
 中国矿业大学市场营销本科（2028 届）。目前在 SP1 / N1 做人才数据与增长分析平台：指标口径、身份合并、评估工具，以及决定一张看板能不能上线的发布门禁。
 
-<a href="https://ste1venn.github.io/Ste1venn/">
+<a href="https://ste1venn.github.io/">
   <img src="assets/hero-blender.png" alt="师景文 · 增长 × 数据 × AI 编排 — 打开 3D 交互主页" width="100%">
 </a>
 
-> 上图来自可交互的 3D 主页 —— [打开试试（拖动旋转 / 滚轮缩放）](https://ste1venn.github.io/Ste1venn/)
+> 上图来自可交互的 3D 主页 —— [打开试试（拖动旋转 / 滚轮缩放）](https://ste1venn.github.io/)
 
 ---
 
